@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cstring>
-#include <fstream>
+#include <string>
+#include <sstream>
 using namespace std;
 struct Item {
     char name[50];
@@ -14,9 +15,24 @@ struct weapon {
 };
 int current_weight=0;
 int max_weight=24;
-int inv=3;
+const int inv=3;
 Item items[inv];
 int main() {
+    for (int i=0; i<inv;i++) {
+        std::cout<<"enter item name"<<i+1<<": ";
+        cin.ignore();
+        cin.getline(items[i].name, 50);
+        std::cout<<"enter item quantity";
+        cin>>items[i].quantity;
+        std::cout<<"enter item weight";
+        cin>>items[i].weight;
+    }
+
+    if (current_weight>=max_weight) {
+        std::cout<<"You are carrying too much weight."<<std::endl;
+    }else {
+        std::cout<<max_weight<<"KG of items in bag"<<std::endl;
+    }
     Item potion;
     strcpy(potion.name, "Greater Health Potion");
     potion.quantity = 3;
@@ -47,19 +63,7 @@ int main() {
     << " (Weight: " << survival_rations.weight << " kg each)" << std::endl;
     current_weight=current_weight+(survival_rations.weight*survival_rations.quantity);
 
-   for (int i=0; i<inv;i++) {
-       std::cout<<"enter item name";
-       std::getline(std::cin,items[i].name);
-       std::cout<<"enter item quantity";
-       cin>>items[i].quantity;
-       std::cout<<"enter item weight";
-       cin>>items[i].weight;
-   }
-if (current_weight>=max_weight) {
-    std::cout<<"You are carrying too much weight."<<std::endl;
-}else {
-    std::cout<<max_weight<<"KG of items in bag"<<std::endl;
-}
+
     return 0;
 
 }
