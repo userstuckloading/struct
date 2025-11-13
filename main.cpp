@@ -26,6 +26,7 @@ int main() {
         cin>>items[i].quantity;
         std::cout<<"enter item weight";
         cin>>items[i].weight;
+
     }
 
     if (current_weight>=max_weight) {
@@ -33,6 +34,7 @@ int main() {
     }else {
         std::cout<<max_weight<<"KG of items in bag"<<std::endl;
     }
+
     Item potion;
     strcpy(potion.name, "Greater Health Potion");
     potion.quantity = 3;
@@ -48,7 +50,7 @@ int main() {
     << " (Weight: " << Long_Sword.weight << " kg each)" << std::endl;
     Item cooking_pot;
     strcpy(cooking_pot.name, "Cooking Pot");
-    cooking_pot.quantity = 0;
+    cooking_pot.quantity = 1;
     cooking_pot.weight = 8;
     current_weight=current_weight+(cooking_pot.weight*cooking_pot.quantity);
 
@@ -56,14 +58,19 @@ int main() {
     << " (Weight: " << cooking_pot.weight << " kg each)" << std::endl;
     Item survival_rations;
     strcpy(survival_rations.name, "Survival rations");
-    survival_rations.quantity = 0;
+    survival_rations.quantity = 2;
     survival_rations.weight = 0.5;
 
     std::cout << survival_rations.name << " x" << survival_rations.quantity
     << " (Weight: " << survival_rations.weight << " kg each)" << std::endl;
     current_weight=current_weight+(survival_rations.weight*survival_rations.quantity);
+    for(int i=0;i<inv;) {
+        std::cout<<items[i].name<< "x" << items[i].quantity
+        <<" (Weight: " << items[i].weight << " kg each)" << std::endl;
+        current_weight=current_weight+items[i].weight;
+        i++;
 
-
+    }
     return 0;
 
 }
